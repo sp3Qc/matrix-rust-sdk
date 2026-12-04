@@ -1,3 +1,41 @@
+# mTLS CHANGE NOTE
+
+## Info
+This patch adds mTLS to element-x clients (iOS & Android). Its unofficial so there is no support, you are on your own.
+
+## What do you need
+
+- https://github.com/sp3Qc/matrix-rust-sdk/tree/add-mtls-support [Android and iOS]
+- https://github.com/sp3Qc/element-x-ios/tree/add-mtls-support [iOS only]
+- https://github.com/sp3Qc/element-x-android/tree/add-mtls-support [Android only]
+- https://github.com/matrix-org/matrix-rust-components-kotlin [Android only]
+
+## Example Android Build
+1. Prepare build tools + environment
+1. `./matrix-rust-components-kotlin/scripts/build.sh -p ./matrix-rust-sdk -m sdk -t aarch64-linux-android -o ./element-x-android/libraries/rustsdk/matrix-rust-sdk.aar`
+1. `./gradlew :app:assembleFDroidDebug` - produces debug APK for use
+
+Inside the app:
+1. Select homeserver
+1. Login
+1. Go to settings -> Client Certificate (between `Moderation & Safety` and `Report a problem`)
+
+## Build failures
+If you checkout **latest** changes for each matrix repository and apply my patches, it may fail during building. Ensure you checkout versions that are already part of official Matrix builds/references across repositories.
+
+This build was tested with following commit IDs:
+
+- `matrix-rust-sdk` - `344188bf0a6727ec63d5f6ecb8e1b9f47ab2f8b6` 27 Nov 2026
+- `matrix-rust-components-kotlin` - `7efd66f9a3ecbf5b1ac63c41a898fa1db2bd216e` 2 Dec 2026
+- `element-x-android` - `a9227e7545c0a7c8061040d6f50d44ba2d32a255` 2 Dec 2026
+- `element-x-ios` - `8678e0e7e9e4a54b4a206ba4214769904d577829` 2 Dec 2026
+
+## What can be better
+- There *might* be potential issues with TLS1.2, it was tested only on server enforcing latest TLS1.3. It's not an issue if you are hosting your own server, you can just enforce TLS1.3 in configuration.
+- We could move the client certificate selection BEFORE login, otherwise you are sort of forced to login first to non-client enforced server to go into settings.
+
+---
+
 <h1 align="center">Matrix Rust SDK</h1>
 
 <div align="center">
